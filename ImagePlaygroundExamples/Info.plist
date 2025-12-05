@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+    <dict>
+        <key>CFBundleIdentifier</key>
+        <string></string>
+        <key>CFBundleURLTypes</key>
+        <array>
+            <dict>
+                <key>CFBundleURLSchemes</key>
+                <array>
+                    <string>$(SLACK_REDIRECT_URI)</string> <!-- This is your custom deep link scheme -->
+                </array>
+            </dict>
+        </array>
+        <key>SLACK_CLIENT_ID</key>
+        <string>$(SLACK_CLIENT_ID)</string>
+        <key>SLACK_CLIENT_SECRET</key>
+        <string>$(SLACK_CLIENT_SECRET)</string>
+        <key>SLACK_REDIRECT_URI</key>
+        <string>$(SLACK_REDIRECT_URI)</string>
+    </dict>
+</plist>

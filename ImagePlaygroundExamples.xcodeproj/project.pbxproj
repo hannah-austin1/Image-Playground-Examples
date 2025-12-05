@@ -10,9 +10,22 @@
 		4F42CF8D2D13A27B00B7C7A4 /* ImagePlaygroundExamples.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ImagePlaygroundExamples.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		CD13A30D2D6BB33A00A7EF1B /* Exceptions for "ImagePlaygroundExamples" folder in "ImagePlaygroundExamples" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 4F42CF8C2D13A27B00B7C7A4 /* ImagePlaygroundExamples */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		4F42CF8F2D13A27B00B7C7A4 /* ImagePlaygroundExamples */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CD13A30D2D6BB33A00A7EF1B /* Exceptions for "ImagePlaygroundExamples" folder in "ImagePlaygroundExamples" target */,
+			);
 			path = ImagePlaygroundExamples;
 			sourceTree = "<group>";
 		};
@@ -248,10 +261,11 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"ImagePlaygroundExamples/Preview Content\"";
-				DEVELOPMENT_TEAM = L2FL95P32D;
+				DEVELOPMENT_TEAM = 5T74M76BA5;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ImagePlaygroundExamples/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -288,10 +302,11 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"ImagePlaygroundExamples/Preview Content\"";
-				DEVELOPMENT_TEAM = L2FL95P32D;
+				DEVELOPMENT_TEAM = 5T74M76BA5;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ImagePlaygroundExamples/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;

@@ -44,7 +44,8 @@ class AppKitExampleViewController: NSViewController {
     }()
     
     private lazy var placeholderImageView: NSImageView = {
-        let imageView = NSImageView()
+        let imageView = NSTextView()
+        imageView.supportsAdaptiveImageGlyph = true
         imageView.translatesAutoresizingMaskIntoConstraints = false
         imageView.imageScaling = .scaleNone
         let config = NSImage.SymbolConfiguration(pointSize: 50, weight: .medium)
@@ -116,7 +117,7 @@ extension AppKitExampleViewController: ImagePlaygroundViewController.Delegate {
     }
     
     func imagePlaygroundViewControllerDidCancel(_ imagePlaygroundViewController: ImagePlaygroundViewController) {
-        dismiss(animated: true, completion: nil)
+        dismiss(true)
     }
 }
 

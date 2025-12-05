@@ -9,7 +9,7 @@ struct MainView: View {
     var body: some View {
         NavigationSplitView {
             List {
-                if #available(iOS 18.1, macOS 15.1, *) {
+                if #available(iOS 18.4, macOS 15.4, *) {
                     NavigationLink("Basic Example", destination: BasicExampleView())
                     NavigationLink("Simple Concept", destination: SimpleConceptView())
                     NavigationLink("Extracted Concept", destination: ExtractedConceptView())

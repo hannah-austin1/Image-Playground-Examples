@@ -7,7 +7,7 @@
 import ImagePlayground
 import SwiftUI
 
-@available(iOS 18.1, macOS 15.1, *)
+@available(iOS 18.4, macOS 15.1, *)
 struct UIKitExampleRepresentable: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIKitExampleViewController {
         return UIKitExampleViewController()
@@ -15,109 +15,183 @@ struct UIKitExampleRepresentable: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIKitExampleViewController, context: Context) { }
 }
 
-@available(iOS 18.1, macOS 15.1, *)
+struct CustomTextView: UIViewRepresentable {
+    
+    @Binding var text: NSAttributedString?
+
+    func makeUIView(context: Context) -> UITextView {
+        let textView = UITextView()
+        
+        return textView
+    }
+
+    func updateUIView(_ uiView: UITextView, context: Context) {
+        // Update the text view's content if the binding changes
+        if let updatedText = text {
+            uiView.attributedText = updatedText
+        }
+    }
+}
+
+//struct CustomTextEditor: UIViewRepresentable {
+//
+//    @Binding var text: String
+//    
+//    func makeUIView(context: Context) -> UITextView {
+//        let textView = UITextView()
+//        textView.text = text
+//        // 2. Enabling editability
+//        textView.isEditable = true
+//        textView.font = UIFont.systemFont(ofSize: 40)
+//        
+//        // 3. Enabling the genmoji creation
+//        if #available(iOS 18.0, *) {
+//            textView.supportsAdaptiveImageGlyph = true
+//        } else {
+//            // Fallback on earlier versions
+//        }
+//        
+//                
+//        return textView
+//    }
+//    
+//    func updateUIView(_ uiView: UITextView, context: Context) {
+//        if uiView.text != text {
+//            uiView.text = text
+//        }
+//    }
+//}
+
+
+@available(iOS 18.4, macOS 15.1, *)
 class UIKitExampleViewController: UIViewController {
-    static var isImagePlaygroundAvailable: Bool {
-        if #available(iOS 18.1, macOS 15.1, *), ImagePlaygroundViewController.isAvailable {
-            return true
-        } else {
-            return false
-        }
-    }
-    
-    private let containerView: UIView = {
-        let view = UIView()
-        view.translatesAutoresizingMaskIntoConstraints = false
-        view.backgroundColor = .systemGray6
-        view.layer.cornerRadius = 4
-        view.clipsToBounds = true
-        return view
-    }()
-    
-    private let imageView: UIImageView = {
-        let imageView = UIImageView()
-        imageView.translatesAutoresizingMaskIntoConstraints = false
-        imageView.contentMode = .scaleAspectFill
-        return imageView
-    }()
-    
-    private let placeholderImageView: UIImageView = {
-        let imageView = UIImageView()
-        imageView.translatesAutoresizingMaskIntoConstraints = false
-        imageView.contentMode = .center
-        imageView.tintColor = .systemGray3
-        imageView.image = UIImage(systemName: "photo.fill")?.applyingSymbolConfiguration(
-            UIImage.SymbolConfiguration(pointSize: 50, weight: .medium)
-        )
-        return imageView
-    }()
-    
-    private let actionButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.translatesAutoresizingMaskIntoConstraints = false
-        button.setTitle("Tap here to display Image Playground", for: .normal)
-        button.setTitle("Image Playground not available", for: .disabled)
-        button.isEnabled = isImagePlaygroundAvailable
-        return button
-    }()
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        setupUI()
-    }
-    
-    private func setupUI() {
-        view.backgroundColor = .systemBackground
+        private let containerView: UIView = {
+            let view = UIView()
+            view.translatesAutoresizingMaskIntoConstraints = false
+            view.backgroundColor = .systemGray6
+            view.layer.cornerRadius = 4
+            view.clipsToBounds = true
+            return view
+        }()
+    private let textView: UIView = {
+        let textView = UITextView()
+        textView.supportsAdaptiveImageGlyph = true
+        // Extract contents of text view as an attributed string
+        let textContents = textView.textStorage
         
-        view.addSubview(containerView)
-        containerView.addSubview(imageView)
-        containerView.addSubview(placeholderImageView)
-        view.addSubview(actionButton)
+        // Serialize as data for storage or transport
+        let rtfData = try textContents.data(from: NSRange(location: 0, length: textContents.length),
+                                            documentAttributes: [.documentType: NSAttributedString.DocumentType.rtfd])
         
-        NSLayoutConstraint.activate([
-            containerView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20),
-            containerView.widthAnchor.constraint(equalToConstant: 200),
-            containerView.heightAnchor.constraint(equalToConstant: 200),
-            containerView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            
-            imageView.topAnchor.constraint(equalTo: containerView.topAnchor),
-            imageView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
-            imageView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
-            imageView.bottomAnchor.constraint(equalTo: containerView.bottomAnchor),
-            
-            placeholderImageView.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
-            placeholderImageView.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
-            
-            actionButton.topAnchor.constraint(equalTo: containerView.bottomAnchor, constant: 20),
-            actionButton.centerXAnchor.constraint(equalTo: view.centerXAnchor)
-        ])
         
-        actionButton.addTarget(self, action: #selector(buttonTapped), for: .touchUpInside)
-    }
+        // Create attributed string from serialized data
+        let textFromData = try NSAttributedString(data: rtfData, documentAttributes: nil)
+        
+        // Set on text view
+        textView.textStorage.setAttributedString(textFromData)
+        return textView
+    }()
     
-    @objc private func buttonTapped() {
-        let playground = ImagePlaygroundViewController()
-        playground.delegate = self
-        present(playground, animated: true, completion: nil)
-    }
+    
+//    static var isImagePlaygroundAvailable: Bool {
+//
+//            return true
+//    
+//    }
+//    
+//    private let containerView: UIView = {
+//        let view = UIView()
+//        view.translatesAutoresizingMaskIntoConstraints = false
+//        view.backgroundColor = .systemGray6
+//        view.layer.cornerRadius = 4
+//        view.clipsToBounds = true
+//        return view
+//    }()
+//    
+//    private let imageView: UIImageView = {
+//        let imageView = UIImageView()
+//        imageView.translatesAutoresizingMaskIntoConstraints = false
+//        imageView.contentMode = .scaleAspectFill
+//        return imageView
+//    }()
+//    
+//    private let placeholderImageView: UIImageView = {
+//        let imageView = UIImageView()
+//        imageView.translatesAutoresizingMaskIntoConstraints = false
+//        imageView.contentMode = .center
+//        imageView.tintColor = .systemGray3
+//        imageView.image = UIImage(systemName: "photo.fill")?.applyingSymbolConfiguration(
+//            UIImage.SymbolConfiguration(pointSize: 50, weight: .medium)
+//        )
+//        return imageView
+//    }()
+//    
+//    private let actionButton: UIButton = {
+//        let button = UIButton(type: .system)
+//        button.translatesAutoresizingMaskIntoConstraints = false
+//        button.setTitle("Tap here to display Image Playground", for: .normal)
+//        button.setTitle("Image Playground not available", for: .disabled)
+//        button.isEnabled = isImagePlaygroundAvailable
+//        return button
+//    }()
+//    
+//    override func viewDidLoad() {
+//        super.viewDidLoad()
+//        setupUI()
+//    }
+//    
+//    private func setupUI() {
+//        view.backgroundColor = .systemBackground
+//        
+//        view.addSubview(containerView)
+//        containerView.addSubview(imageView)
+//        containerView.addSubview(placeholderImageView)
+//        view.addSubview(actionButton)
+//        
+//        NSLayoutConstraint.activate([
+//            containerView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20),
+//            containerView.widthAnchor.constraint(equalToConstant: 200),
+//            containerView.heightAnchor.constraint(equalToConstant: 200),
+//            containerView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+//            
+//            imageView.topAnchor.constraint(equalTo: containerView.topAnchor),
+//            imageView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
+//            imageView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
+//            imageView.bottomAnchor.constraint(equalTo: containerView.bottomAnchor),
+//            
+//            placeholderImageView.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+//            placeholderImageView.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
+//            
+//            actionButton.topAnchor.constraint(equalTo: containerView.bottomAnchor, constant: 20),
+//            actionButton.centerXAnchor.constraint(equalTo: view.centerXAnchor)
+//        ])
+//        
+//        actionButton.addTarget(self, action: #selector(buttonTapped), for: .touchUpInside)
+//    }
+//    
+//    @objc private func buttonTapped() {
+//        let playground = ImagePlaygroundViewController()
+//        playground.delegate = self
+//        present(playground, animated: true, completion: nil)
+//    }
 }
 
-@available(iOS 18.1, macOS 15.1, *)
-extension UIKitExampleViewController: ImagePlaygroundViewController.Delegate {
-    func imagePlaygroundViewController(_ imagePlaygroundViewController: ImagePlaygroundViewController, didCreateImageAt imageURL: URL) {
-        if let imageData = try? Data(contentsOf: imageURL),
-           let image = UIImage(data: imageData) {
-            imageView.image = image
-            placeholderImageView.isHidden = true
-        }
-        dismiss(animated: true, completion: nil)
-    }
-    
-    func imagePlaygroundViewControllerDidCancel(_ imagePlaygroundViewController: ImagePlaygroundViewController) {
-        dismiss(animated: true, completion: nil)
-    }
-}
+//@available(iOS 18.4, macOS 15.1, *)
+//extension UIKitExampleViewController: ImagePlaygroundViewController.Delegate {
+//    func imagePlaygroundViewController(_ imagePlaygroundViewController: ImagePlaygroundViewController, didCreateImageAt imageURL: URL) {
+//        if let imageData = try? Data(contentsOf: imageURL),
+//           let image = UIImage(data: imageData) {
+//            imageView.image = image
+//            placeholderImageView.isHidden = true
+//        }
+//        dismiss(animated: true, completion: nil)
+//    }
+//    
+//    func imagePlaygroundViewControllerDidCancel(_ imagePlaygroundViewController: ImagePlaygroundViewController) {
+//        dismiss(animated: true, completion: nil)
+//    }
+//}
 
-@available(iOS 18.1, macOS 15.1, *)
+@available(iOS 18.4, macOS 15.1, *)
 #Preview { UIKitExampleRepresentable() }
 #endif
